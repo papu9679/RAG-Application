@@ -1,9 +1,9 @@
-import express from "express";
-import cors from "cors";
-import connectDB from "./config/mongo.js";
-import documentRoutes from "./routes/document.routes.js";
-import chatRoutes from "./routes/chat.routes.js";
-import { errorHandler } from "./middlewares/error.middleware.js";
+import express from 'express';
+import cors from 'cors';
+import connectDB from './config/mongo.js';
+import documentRoutes from './routes/document.routes.js';
+import chatRoutes from './routes/chat.routes.js';
+import { errorHandler } from './middlewares/error.middleware.js';
 
 const app = express();
 
@@ -15,8 +15,8 @@ app.use(cors());
 app.use(express.json());
 
 // Routes
-app.use("/api/documents", documentRoutes);
-app.use("/api/chat", chatRoutes);
+app.use('/api/documents', documentRoutes);
+app.use('/api/chat', chatRoutes);
 
 // Handle unknown routes
 // app.use((req, res) => {
@@ -26,11 +26,11 @@ app.use("/api/chat", chatRoutes);
 //   });
 // });
 
-app.get('/', (req, res)=>{
-  return res.status(200).json({
-    message : "Server running"
-  })
-})
+app.get('/', (req, res) => {
+	return res.status(200).json({
+		message: 'Server running',
+	});
+});
 
 // Centralized Error Handler
 app.use(errorHandler);
